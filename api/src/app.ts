@@ -7,6 +7,10 @@ import taxonomyRoute from './routes/taxonomyRoute';
 import questionRoute from './routes/questionRoute';
 import groupRoute from './routes/groupRoute';
 import libraryRoute from './routes/libraryRoute';
+import commentRoute from './routes/commentRoute';
+import likeRoute from './routes/likeRoute';
+import storyRoute from './routes/storyRoute';
+import notificationRoute from './routes/notificationRoute';
 import { errorMiddleware } from './middlewares/errorMiddleware';
 
 dotenv.config();
@@ -23,6 +27,10 @@ app.use(`${API_VERSION}/taxonomy`, taxonomyRoute);
 app.use(`${API_VERSION}/questions`, questionRoute);
 app.use(`${API_VERSION}/groups`, groupRoute);
 app.use(`${API_VERSION}/library`, libraryRoute);
+app.use(`${API_VERSION}/comments`, commentRoute);
+app.use(`${API_VERSION}/post-likes`, likeRoute);
+app.use(`${API_VERSION}/stories`, storyRoute);
+app.use(`${API_VERSION}/notifications`, notificationRoute);
 
 app.use(errorMiddleware);
 

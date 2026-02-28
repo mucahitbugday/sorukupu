@@ -14,7 +14,7 @@ export class Notification {
     Type!: string;
 
     @Column({ type: 'text', nullable: true })
-    Content!: string;
+    Content!: string | null;
 
     @Column({ type: 'boolean', default: false })
     IsRead!: boolean;

@@ -17,5 +17,5 @@ export class Story {
     CreatedAt!: Date;
 
     @Column({ type: 'timestamp', nullable: true })
-    ExpireAt!: Date;
+    ExpireAt!: Date | null;
 }
