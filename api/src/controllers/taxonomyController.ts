@@ -37,6 +37,57 @@ export const createCategory = async (req: Request, res: Response) => {
     }
 };
 
+export const getCategoryById = async (req: Request, res: Response) => {
+    try {
+        const category = await categoryRepository.findOneBy({ CategoryID: req.params.id });
+
+        if (!category) {
+            return res.status(404).json(APIResponse.warning('Kategori bulunamadı'));
+        }
+
+        return res.json(APIResponse.success(category, 'Kategori getirildi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Kategori alınırken hata oluştu'));
+    }
+};
+
+export const updateCategory = async (req: Request, res: Response) => {
+    try {
+        const category = await categoryRepository.findOneBy({ CategoryID: req.params.id });
+
+        if (!category) {
+            return res.status(404).json(APIResponse.warning('Kategori bulunamadı'));
+        }
+
+        if (req.body.Name) {
+            category.Name = String(req.body.Name).trim();
+        }
+
+        await categoryRepository.save(category);
+        return res.json(APIResponse.success(category, 'Kategori güncellendi'));
+    } catch (error: any) {
+        if (error.code === '23505') {
+            return res.status(409).json(APIResponse.error('Kategori zaten mevcut'));
+        }
+        return res.status(500).json(APIResponse.error('Kategori güncellenirken hata oluştu'));
+    }
+};
+
+export const deleteCategory = async (req: Request, res: Response) => {
+    try {
+        const category = await categoryRepository.findOneBy({ CategoryID: req.params.id });
+
+        if (!category) {
+            return res.status(404).json(APIResponse.warning('Kategori bulunamadı'));
+        }
+
+        await categoryRepository.remove(category);
+        return res.json(APIResponse.success(null, 'Kategori silindi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Kategori silinirken hata oluştu'));
+    }
+};
+
 export const getExamTypes = async (_req: Request, res: Response) => {
     try {
         const examTypes = await examTypeRepository.find({ order: { Name: 'ASC' } });
@@ -67,6 +118,57 @@ export const createExamType = async (req: Request, res: Response) => {
     }
 };
 
+export const getExamTypeById = async (req: Request, res: Response) => {
+    try {
+        const examType = await examTypeRepository.findOneBy({ ExamTypeID: req.params.id });
+
+        if (!examType) {
+            return res.status(404).json(APIResponse.warning('Sınav tipi bulunamadı'));
+        }
+
+        return res.json(APIResponse.success(examType, 'Sınav tipi getirildi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Sınav tipi alınırken hata oluştu'));
+    }
+};
+
+export const updateExamType = async (req: Request, res: Response) => {
+    try {
+        const examType = await examTypeRepository.findOneBy({ ExamTypeID: req.params.id });
+
+        if (!examType) {
+            return res.status(404).json(APIResponse.warning('Sınav tipi bulunamadı'));
+        }
+
+        if (req.body.Name) {
+            examType.Name = String(req.body.Name).trim();
+        }
+
+        await examTypeRepository.save(examType);
+        return res.json(APIResponse.success(examType, 'Sınav tipi güncellendi'));
+    } catch (error: any) {
+        if (error.code === '23505') {
+            return res.status(409).json(APIResponse.error('Sınav tipi zaten mevcut'));
+        }
+        return res.status(500).json(APIResponse.error('Sınav tipi güncellenirken hata oluştu'));
+    }
+};
+
+export const deleteExamType = async (req: Request, res: Response) => {
+    try {
+        const examType = await examTypeRepository.findOneBy({ ExamTypeID: req.params.id });
+
+        if (!examType) {
+            return res.status(404).json(APIResponse.warning('Sınav tipi bulunamadı'));
+        }
+
+        await examTypeRepository.remove(examType);
+        return res.json(APIResponse.success(null, 'Sınav tipi silindi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Sınav tipi silinirken hata oluştu'));
+    }
+};
+
 export const getHashtags = async (_req: Request, res: Response) => {
     try {
         const hashtags = await hashtagRepository.find({ order: { Name: 'ASC' } });
@@ -94,5 +196,73 @@ export const createHashtag = async (req: Request, res: Response) => {
         }
 
         return res.status(500).json(APIResponse.error('Hashtag oluşturulurken hata oluştu'));
+    }
+};
+
+export const getHashtagById = async (req: Request, res: Response) => {
+    try {
+        const hashtag = await hashtagRepository.findOneBy({ HashtagID: req.params.id });
+
+        if (!hashtag) {
+            return res.status(404).json(APIResponse.warning('Hashtag bulunamadı'));
+        }
+
+        return res.json(APIResponse.success(hashtag, 'Hashtag getirildi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Hashtag alınırken hata oluştu'));
+    }
+};
+
+export const updateHashtag = async (req: Request, res: Response) => {
+    try {
+        const hashtag = await hashtagRepository.findOneBy({ HashtagID: req.params.id });
+
+        if (!hashtag) {
+            return res.status(404).json(APIResponse.warning('Hashtag bulunamadı'));
+        }
+
+        if (req.body.Name) {
+            hashtag.Name = String(req.body.Name).trim();
+        }
+
+        await hashtagRepository.save(hashtag);
+        return res.json(APIResponse.success(hashtag, 'Hashtag güncellendi'));
+    } catch (error: any) {
+        if (error.code === '23505') {
+            return res.status(409).json(APIResponse.error('Hashtag zaten mevcut'));
+        }
+        return res.status(500).json(APIResponse.error('Hashtag güncellenirken hata oluştu'));
+    }
+};
+
+export const deleteHashtag = async (req: Request, res: Response) => {
+    try {
+        const hashtag = await hashtagRepository.findOneBy({ HashtagID: req.params.id });
+
+        if (!hashtag) {
+            return res.status(404).json(APIResponse.warning('Hashtag bulunamadı'));
+        }
+
+        await hashtagRepository.remove(hashtag);
+        return res.json(APIResponse.success(null, 'Hashtag silindi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Hashtag silinirken hata oluştu'));
+    }
+};
+
+export const getHashtagQuestions = async (req: Request, res: Response) => {
+    try {
+        const hashtag = await hashtagRepository.findOne({
+            where: { HashtagID: req.params.id },
+            relations: ['Questions', 'Questions.Author', 'Questions.Category', 'Questions.ExamType'],
+        });
+
+        if (!hashtag) {
+            return res.status(404).json(APIResponse.warning('Hashtag bulunamadı'));
+        }
+
+        return res.json(APIResponse.success(hashtag.Questions, 'Hashtag soruları getirildi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Hashtag soruları alınırken hata oluştu'));
     }
 };

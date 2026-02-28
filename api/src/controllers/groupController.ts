@@ -41,6 +41,57 @@ export const getGroups = async (_req: Request, res: Response) => {
     }
 };
 
+export const getGroupById = async (req: Request, res: Response) => {
+    try {
+        const group = await groupRepository.findOne({
+            where: { GroupID: req.params.id },
+            relations: ['Members', 'Questions'],
+        });
+
+        if (!group) {
+            return res.status(404).json(APIResponse.warning('Grup bulunamadı'));
+        }
+
+        return res.json(APIResponse.success(mapGroup(group), 'Grup getirildi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Grup alınırken hata oluştu'));
+    }
+};
+
+export const updateGroup = async (req: Request, res: Response) => {
+    try {
+        const group = await groupRepository.findOneBy({ GroupID: req.params.id });
+
+        if (!group) {
+            return res.status(404).json(APIResponse.warning('Grup bulunamadı'));
+        }
+
+        if (req.body.Name) {
+            group.Name = String(req.body.Name).trim();
+        }
+
+        await groupRepository.save(group);
+        return res.json(APIResponse.success(group, 'Grup güncellendi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Grup güncellenirken hata oluştu'));
+    }
+};
+
+export const deleteGroup = async (req: Request, res: Response) => {
+    try {
+        const group = await groupRepository.findOneBy({ GroupID: req.params.id });
+
+        if (!group) {
+            return res.status(404).json(APIResponse.warning('Grup bulunamadı'));
+        }
+
+        await groupRepository.remove(group);
+        return res.json(APIResponse.success(null, 'Grup silindi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Grup silinirken hata oluştu'));
+    }
+};
+
 export const addMemberToGroup = async (req: Request, res: Response) => {
     try {
         const { groupId, userId } = req.params;
@@ -112,5 +163,22 @@ export const getGroupQuestions = async (req: Request, res: Response) => {
         return res.json(APIResponse.success(group.Questions, 'Grup soruları getirildi'));
     } catch {
         return res.status(500).json(APIResponse.error('Grup soruları alınırken hata oluştu'));
+    }
+};
+
+export const getGroupMembers = async (req: Request, res: Response) => {
+    try {
+        const group = await groupRepository.findOne({
+            where: { GroupID: req.params.groupId },
+            relations: ['Members'],
+        });
+
+        if (!group) {
+            return res.status(404).json(APIResponse.warning('Grup bulunamadı'));
+        }
+
+        return res.json(APIResponse.success(group.Members, 'Grup üyeleri getirildi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Grup üyeleri alınırken hata oluştu'));
     }
 };
