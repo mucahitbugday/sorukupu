@@ -2,11 +2,8 @@ import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn } from 'typeor
 
 @Entity('Users')
 export class User {
-    @PrimaryGeneratedColumn()
-    UserID!: number;
-
-    @PrimaryGeneratedColumn()
-    MemberID!: number;
+    @PrimaryGeneratedColumn('uuid')
+    UserID!: string;
 
     @Column({ type: 'varchar', length: 255, unique: true })
     UserName!: string;

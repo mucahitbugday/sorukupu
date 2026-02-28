@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/dist
+/dist/*.js
 
 # next.js
 /.next/

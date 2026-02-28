@@ -35,6 +35,7 @@ npm install
 ```env
 PORT=3000
 NODE_ENV=development
+JWT_SECRET=super-secret-key-change-me
 
 DB_HOST=localhost
 DB_PORT=5432
@@ -65,6 +66,10 @@ npm start
 - `POST /api/v1/users` - Yeni kullanıcı oluştur
 - `PUT /api/v1/users/:id` - Kullanıcı güncelle
 - `DELETE /api/v1/users/:id` - Kullanıcı sil
+
+#### Auth
+- `POST /api/v1/auth/register` - Yeni hesap oluştur
+- `POST /api/v1/auth/login` - Giriş yap
 
 ### API Response Formatı
 

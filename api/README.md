@@ -24,6 +24,7 @@ npm install
 ```env
 PORT=3000
 NODE_ENV=development
+JWT_SECRET=super-secret-key-change-me
 
 # PostgreSQL Bağlantı Bilgileri
 DB_HOST=localhost
@@ -170,7 +171,7 @@ Yeni kullanıcı oluşturur.
 {
   "UserName": "johndoe",
   "Email": "john@example.com",
-  "PasswordHash": "your_hashed_password"
+  "Password": "your_password"
 }
 ```
 
@@ -249,6 +250,81 @@ Kullanıcıyı siler.
   "message": "Kullanıcı başarıyla silindi",
   "type": "success",
   "data": null
+}
+```
+
+---
+
+### Auth Endpoint'leri
+
+#### `POST /api/v1/auth/register`
+Yeni kullanıcı kaydı oluşturur ve JWT token döner.
+
+**Request Body:**
+```json
+{
+  "UserName": "johndoe",
+  "Email": "john@example.com",
+  "Password": "your_password"
+}
+```
+
+**Response:**
+```json
+{
+  "status": true,
+  "title": "Başarılı",
+  "message": "Kayıt başarılı",
+  "type": "success",
+  "data": {
+    "token": "jwt_token",
+    "user": {
+      "UserID": 1,
+      "MemberID": 1,
+      "UserName": "johndoe",
+      "Email": "john@example.com",
+      "CreatedAt": "2026-02-28T10:00:00.000Z"
+    }
+  }
+}
+```
+
+#### `POST /api/v1/auth/login`
+Email veya UserName ile giriş yapar ve JWT token döner.
+
+**Request Body (Email ile):**
+```json
+{
+  "Email": "john@example.com",
+  "Password": "your_password"
+}
+```
+
+**Request Body (UserName ile):**
+```json
+{
+  "UserName": "johndoe",
+  "Password": "your_password"
+}
+```
+
+**Response:**
+```json
+{
+  "status": true,
+  "title": "Başarılı",
+  "message": "Giriş başarılı",
+  "type": "success",
+  "data": {
+    "token": "jwt_token",
+    "user": {
+      "UserID": 1,
+      "MemberID": 1,
+      "UserName": "johndoe",
+      "Email": "john@example.com",
+      "CreatedAt": "2026-02-28T10:00:00.000Z"
+    }
+  }
 }
 ```
 
