@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import { AppDataSource } from '../config/data-source';
-import { User } from '../entities/User';
+import { User } from '../entities';
 import { APIResponse } from '../types/apiModel';
 
 const userRepository = AppDataSource.getRepository(User);
@@ -158,5 +158,73 @@ export const deleteUser = async (req: Request, res: Response) => {
             'Kullanıcı silinirken hata oluştu'
         );
         res.status(500).json(response);
+    }
+};
+
+export const getUserQuestions = async (req: Request, res: Response) => {
+    try {
+        const user = await userRepository.findOne({
+            where: { UserID: req.params.id },
+            relations: ['Questions', 'Questions.Category', 'Questions.ExamType', 'Questions.Hashtags'],
+        });
+
+        if (!user) {
+            return res.status(404).json(APIResponse.warning('Kullanıcı bulunamadı'));
+        }
+
+        return res.json(APIResponse.success(user.Questions, 'Kullanıcının soruları getirildi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Kullanıcı soruları alınırken hata oluştu'));
+    }
+};
+
+export const getUserComments = async (req: Request, res: Response) => {
+    try {
+        const user = await userRepository.findOne({
+            where: { UserID: req.params.id },
+            relations: ['Comments', 'Comments.Question'],
+        });
+
+        if (!user) {
+            return res.status(404).json(APIResponse.warning('Kullanıcı bulunamadı'));
+        }
+
+        return res.json(APIResponse.success(user.Comments, 'Kullanıcının yorumları getirildi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Kullanıcı yorumları alınırken hata oluştu'));
+    }
+};
+
+export const getUserLibrary = async (req: Request, res: Response) => {
+    try {
+        const user = await userRepository.findOne({
+            where: { UserID: req.params.id },
+            relations: ['Library', 'Library.Author', 'Library.Category', 'Library.ExamType', 'Library.Hashtags'],
+        });
+
+        if (!user) {
+            return res.status(404).json(APIResponse.warning('Kullanıcı bulunamadı'));
+        }
+
+        return res.json(APIResponse.success(user.Library, 'Kullanıcı kitaplığı getirildi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Kullanıcı kitaplığı alınırken hata oluştu'));
+    }
+};
+
+export const getUserGroups = async (req: Request, res: Response) => {
+    try {
+        const user = await userRepository.findOne({
+            where: { UserID: req.params.id },
+            relations: ['Groups', 'Groups.Members', 'Groups.Questions'],
+        });
+
+        if (!user) {
+            return res.status(404).json(APIResponse.warning('Kullanıcı bulunamadı'));
+        }
+
+        return res.json(APIResponse.success(user.Groups, 'Kullanıcının grupları getirildi'));
+    } catch {
+        return res.status(500).json(APIResponse.error('Kullanıcı grupları alınırken hata oluştu'));
     }
 };

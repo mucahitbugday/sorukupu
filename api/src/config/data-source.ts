@@ -1,7 +1,18 @@
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
 import dotenv from 'dotenv';
-import { User } from '../entities/User';
+import {
+    User,
+    Category,
+    ExamType,
+    Hashtag,
+    Question,
+    Comment,
+    PostLike,
+    Group,
+    Story,
+    Notification,
+} from '../entities';
 
 dotenv.config();
 
@@ -14,7 +25,18 @@ export const AppDataSource = new DataSource({
     database: process.env.DB_NAME,
     synchronize: true, // Development için true, production'da false olmalı
     logging: process.env.NODE_ENV === 'development',
-    entities: [User],
+    entities: [
+        User,
+        Category,
+        ExamType,
+        Hashtag,
+        Question,
+        Comment,
+        PostLike,
+        Group,
+        Story,
+        Notification,
+    ],
     migrations: [],
     subscribers: [],
     extra: {

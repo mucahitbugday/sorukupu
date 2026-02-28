@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { AppDataSource } from '../config/data-source';
-import { User } from '../entities/User';
+import { User } from '../entities';
 import { APIResponse } from '../types/apiModel';
 
 const userRepository = AppDataSource.getRepository(User);
