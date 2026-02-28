@@ -1,11 +1,14 @@
 import { Request, Response } from 'express';
-import { pool } from '../config/db';
+import { AppDataSource } from '../config/data-source';
 import { APIResponse } from '../types/apiModel';
 
 export const healthCheck = async (_req: Request, res: Response) => {
   try {
-    const result = await pool.query('SELECT NOW()');
-    const response = APIResponse.success({ status: 'OK', dbTime: result.rows[0] }, 'Sistem sağlıklı çalışıyor');
+    await AppDataSource.query('SELECT NOW()');
+    const response = APIResponse.success(
+      { status: 'OK', database: 'Connected', orm: 'TypeORM' }, 
+      'Sistem sağlıklı çalışıyor'
+    );
     res.json(response);
   } catch (error) {
     const response = APIResponse.error(

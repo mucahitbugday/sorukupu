@@ -1,4 +1,6 @@
+import 'reflect-metadata';
 import app from './app';
+import { AppDataSource } from './config/data-source';
 
 const DEFAULT_PORT = 3000;
 const MAX_PORT_RETRIES = 10;
@@ -28,5 +30,14 @@ const startServer = (port: number, retriesLeft: number): void => {
   });
 };
 
-const initialPort = parsePort(process.env.PORT);
-startServer(initialPort, MAX_PORT_RETRIES);
+// TypeORM bağlantısını başlat
+AppDataSource.initialize()
+  .then(() => {
+    console.log('✅ TypeORM bağlantısı başarılı');
+    const initialPort = parsePort(process.env.PORT);
+    startServer(initialPort, MAX_PORT_RETRIES);
+  })
+  .catch((error) => {
+    console.error('❌ TypeORM bağlantı hatası:', error);
+    process.exit(1);
+  });
