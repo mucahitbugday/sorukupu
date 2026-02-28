@@ -15,6 +15,9 @@ export class Question {
     @Column({ type: 'text' })
     Content!: string;
 
+    @Column({ type: 'varchar', length: 600, nullable: true })
+    ImageUrl!: string | null;
+
     @ManyToOne(() => User, user => user.Questions)
     @JoinColumn({ name: 'AuthorID' })
     Author!: User;

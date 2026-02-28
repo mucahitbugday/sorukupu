@@ -12,11 +12,12 @@ import {
 } from '../controllers/questionController';
 import { createComment } from '../controllers/commentController';
 import { toggleLike } from '../controllers/likeController';
+import { questionImageUpload } from '../middlewares/uploadMiddleware';
 
 const router = Router();
 
 router.get('/', getQuestions);
-router.post('/', createQuestion);
+router.post('/', questionImageUpload.single('Image'), createQuestion);
 router.get('/:id', getQuestionById);
 router.put('/:id', updateQuestion);
 router.delete('/:id', deleteQuestion);

@@ -13,6 +13,7 @@ const hashtagRepository = AppDataSource.getRepository(Hashtag);
 const mapQuestion = (question: Question) => ({
     QuestionID: question.QuestionID,
     Content: question.Content,
+    ImageUrl: question.ImageUrl ?? null,
     CreatedAt: question.CreatedAt,
     Author: question.Author
         ? {
@@ -92,6 +93,7 @@ export const createQuestion = async (req: Request, res: Response) => {
 
         const question = questionRepository.create({
             Content: String(Content).trim(),
+            ImageUrl: req.file ? `/uploads/questions/${req.file.filename}` : null,
             Author: author,
             Category: category,
             ExamType: examType,
