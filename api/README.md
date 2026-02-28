@@ -82,7 +82,7 @@ npm start
 
 ### Health Check
 
-#### `GET /health`
+#### `GET /api/v1/health`
 Sistem sağlık kontrolü ve veritabanı bağlantı durumu.
 
 **Response:**
@@ -104,7 +104,7 @@ Sistem sağlık kontrolü ve veritabanı bağlantı durumu.
 
 ### Users Endpoint'leri
 
-#### `GET /users`
+#### `GET /api/v1/users`
 Tüm kullanıcıları listeler.
 
 **Response:**
@@ -127,7 +127,7 @@ Tüm kullanıcıları listeler.
 }
 ```
 
-#### `GET /users/:id`
+#### `GET /api/v1/users/:id`
 Belirli bir kullanıcıyı getirir.
 
 **Parametreler:**
@@ -162,7 +162,7 @@ Belirli bir kullanıcıyı getirir.
 }
 ```
 
-#### `POST /users`
+#### `POST /api/v1/users`
 Yeni kullanıcı oluşturur.
 
 **Request Body:**
@@ -203,7 +203,7 @@ Yeni kullanıcı oluşturur.
 }
 ```
 
-#### `PUT /users/:id`
+#### `PUT /api/v1/users/:id`
 Kullanıcı bilgilerini günceller.
 
 **Parametreler:**
@@ -235,7 +235,7 @@ Kullanıcı bilgilerini günceller.
 }
 ```
 
-#### `DELETE /users/:id`
+#### `DELETE /api/v1/users/:id`
 Kullanıcıyı siler.
 
 **Parametreler:**

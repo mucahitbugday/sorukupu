@@ -7,11 +7,12 @@ import { errorMiddleware } from './middlewares/errorMiddleware';
 dotenv.config();
 
 const app = express();
+const API_VERSION = '/api/v1';
 
 app.use(express.json());
 
-app.use('/', healthRoute);
-app.use('/users', userRoute);
+app.use(`${API_VERSION}/health`, healthRoute);
+app.use(`${API_VERSION}/users`, userRoute);
 
 app.use(errorMiddleware);
 

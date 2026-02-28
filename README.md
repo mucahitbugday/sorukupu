@@ -57,14 +57,14 @@ npm start
 ### API Endpoint'leri
 
 #### Health Check
-- `GET /health` - Sistem durumu kontrolü
+- `GET /api/v1/health` - Sistem durumu kontrolü
 
 #### Users
-- `GET /users` - Tüm kullanıcıları listele
-- `GET /users/:id` - Kullanıcı detayı
-- `POST /users` - Yeni kullanıcı oluştur
-- `PUT /users/:id` - Kullanıcı güncelle
-- `DELETE /users/:id` - Kullanıcı sil
+- `GET /api/v1/users` - Tüm kullanıcıları listele
+- `GET /api/v1/users/:id` - Kullanıcı detayı
+- `POST /api/v1/users` - Yeni kullanıcı oluştur
+- `PUT /api/v1/users/:id` - Kullanıcı güncelle
+- `DELETE /api/v1/users/:id` - Kullanıcı sil
 
 ### API Response Formatı
 
