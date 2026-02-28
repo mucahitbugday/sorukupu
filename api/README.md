@@ -9,6 +9,7 @@ Backend API servisi. TypeScript, Express.js, TypeORM ve PostgreSQL kullanılarak
 - **PostgreSQL** - İlişkisel veritabanı
 - **TypeScript 5.4** - Tip güvenliği
 - **Node.js** - Runtime
+- **Swagger/OpenAPI** - API dokümantasyonu
 
 ## 📦 Kurulum
 
@@ -78,6 +79,25 @@ Server otomatik olarak `http://localhost:3000` (veya müsait bir port) üzerinde
 npm run build
 npm start
 ```
+
+## 📚 API Dokümantasyonu
+
+API dokümantasyonuna Swagger UI üzerinden erişebilirsiniz:
+
+**Swagger UI:** [http://localhost:3000/api-docs](http://localhost:3000/api-docs)
+
+Swagger arayüzü üzerinden:
+- Tüm endpoint'leri görüntüleyebilir
+- Request/response şemalarını inceleyebilir
+- Doğrudan API istekleri test edebilirsiniz
+
+### Swagger Özellikleri
+
+- ✅ Otomatik OpenAPI 3.0 dokümantasyonu
+- ✅ Tüm endpoint'ler kategorilendirilmiş
+- ✅ Request/Response şemaları tanımlı
+- ✅ Try it out özelliği ile canlı test
+- ✅ JWT authentication desteği
 
 ## 📡 API Endpoint'leri
 

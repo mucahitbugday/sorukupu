@@ -1,6 +1,8 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import path from 'path';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from './config/swagger';
 import healthRoute from './routes/healthRoute';
 import userRoute from './routes/userRoute';
 import authRoute from './routes/authRoute';
@@ -21,6 +23,11 @@ const API_VERSION = '/api/v1';
 
 app.use(express.json());
 app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
+	customCss: '.swagger-ui .topbar { display: none }',
+	customSiteTitle: 'Sorukupu API Docs',
+}));
 
 app.use(`${API_VERSION}/health`, healthRoute);
 app.use(`${API_VERSION}/users`, userRoute);
